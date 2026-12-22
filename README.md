@@ -21,6 +21,17 @@ A product management web application for laptops, built with Next.js (App Router
 | Charts | Recharts (bar), Chart.js with react-chartjs-2 (line) |
 | Tests | Vitest, React Testing Library, jsdom, v8 coverage, Playwright |
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["Browser / Next.js UI"] -->|"SSR & Client Requests"| Next["Next.js 16 App Router + REST API"]
+    Next -->|"CRUD (laptops collection)"| PB["PocketBase"]
+    Next -->|"GET home:content"| Redis["Redis Cloud"]
+    Next -->|"Lazy-loaded charts"| Charts["Recharts & Chart.js (/admin)"]
+    Tests["Vitest (100% Unit) & Playwright (E2E)"] -.->|"Validates"| Next
+```
+
 ## Project structure
 
 ```
